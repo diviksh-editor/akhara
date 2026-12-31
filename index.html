@@ -10,7 +10,7 @@
 <meta property="og:description" content="Racks, bars, platforms and a coach who counts. Open 05:00.">
 <link rel="preload" href="InterTight-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%2324110A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23E9CFA6%27/%3E%3C/svg%3E">
-<link rel="preload" href="hero-900.webp" as="image" imagesrcset="hero-900.webp 900w, hero-1600.webp 1600w" imagesizes="100vw">
+<link rel="preload" href="hero-plate-700.webp" as="image" imagesrcset="hero-plate-700.webp 700w, hero-plate.webp 1100w" imagesizes="100vw">
 <style>
 @font-face{font-family:'Display';src:url('InterTight-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Text';src:url('InstrumentSans-500.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -35,7 +35,7 @@ a{color:inherit}
 ::selection{background:var(--c);color:var(--ink)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--g)}
 h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;letter-spacing:-.035em;line-height:1.02}
-h1{font-size:clamp(46px,21.4vw,88px);letter-spacing:-.062em;line-height:.9}
+h1{font-size:clamp(46px,25.9vw,110px);letter-spacing:-.062em;line-height:.9}
 h2{font-size:clamp(30px,9.6vw,46px);letter-spacing:-.038em;line-height:1.03}
 h3{font-size:22px;letter-spacing:-.02em}
 p{margin:0}
@@ -56,13 +56,18 @@ p{margin:0}
 .pill.solid{background:var(--r);color:var(--d);border-color:var(--r)}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate;background:var(--ink)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate;
+  background:radial-gradient(78% 62% at 50% 44%,rgb(176,99,43) 0%,rgb(106,53,24) 34%,rgb(50,24,12) 62%,rgb(23,10,5) 88%,rgb(23,10,5) 100%)}
 .hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;
-  transform:scale(calc(1.05 + var(--sy,0)*0.00011)) translateY(calc(var(--sy,0)*0.05px));will-change:transform;filter:brightness(1.12) saturate(1.05)}
+.hero-media img{position:absolute;left:50%;bottom:-7%;width:114%;max-width:none;height:auto;
+  transform:translateX(-50%) translateY(calc(var(--sy,0)*0.07px)) scale(calc(1 + var(--sy,0)*0.00009));will-change:transform;
+  filter:saturate(1.04) contrast(1.02)}
+@media (min-width:900px){.hero-media img{width:min(52vw,700px);bottom:-6%}}
 .hero-media::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(70% 50% at 50% 42%,rgba(201,138,75,.46),rgba(59,33,20,.34) 40%,rgba(23,10,5,.84) 76%),
-  linear-gradient(180deg,rgba(23,10,5,.92) 0%,rgba(23,10,5,.34) 26%,rgba(23,10,5,.18) 52%,rgba(23,10,5,.90) 88%,var(--ink) 100%)}
+  linear-gradient(196deg,rgba(23,10,5,.74) 0%,rgba(23,10,5,.30) 34%,transparent 52%),
+  linear-gradient(180deg,rgba(23,10,5,.80) 0%,rgba(23,10,5,.34) 20%,rgba(23,10,5,.16) 44%,rgba(23,10,5,.34) 66%,rgba(23,10,5,.88) 88%,var(--ink) 100%)}
+.hero-halo{position:absolute;left:50%;bottom:2%;width:130%;aspect-ratio:1;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,220,170,.50),rgba(240,200,150,.28) 42%,rgba(201,138,75,.14) 66%,transparent 78%);mix-blend-mode:screen;filter:blur(6px)}
 .hero-glow{position:absolute;inset:-20%;z-index:-1;pointer-events:none;
   background:radial-gradient(34% 30% at var(--mx,50%) var(--my,44%),rgba(233,207,166,.30),rgba(201,138,75,.10) 45%,transparent 70%);
   mix-blend-mode:screen;opacity:0;transition:opacity .5s ease-out}
@@ -240,9 +245,10 @@ footer{padding:44px 0 40px;background:var(--d)}
 
 <header class="hero" id="top">
   <div class="hero-media">
-    <img src="hero-900.webp" srcset="hero-900.webp 900w, hero-1600.webp 1600w" sizes="100vw" width="1600" height="2396"
-      alt="A rack of heavy dumbbells in a low-lit gym." fetchpriority="high" decoding="async">
+    <img src="hero-plate-700.webp" srcset="hero-plate-700.webp 700w, hero-plate.webp 1100w" sizes="100vw"
+      width="1100" height="1050" alt="A cast-iron weight plate lit from behind." fetchpriority="high" decoding="async">
   </div>
+  <div class="hero-halo" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
 
   <div class="nav">
