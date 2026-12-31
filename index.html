@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Akhara — a gym in Freeganj, Ujjain</title>
+<meta name="description" content="Akhara is a strength gym in a former godown in Freeganj, Ujjain. Racks, bars, platforms and a coach who counts. Open 05:00 to 10:00 and 16:00 to 22:00.">
+<meta name="theme-color" content="#0A0B0C">
+<meta property="og:title" content="Akhara — a gym in Freeganj, Ujjain">
+<meta property="og:description" content="Racks, bars, platforms and a coach who counts. Open 05:00.">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hero-900.webp" as="image" imagesrcset="hero-900.webp 900w, hero-1600.webp 1600w" imagesizes="100vw">
+<style>
+@font-face{font-family:'Anton';src:url('anton.woff2') format('woff2');font-weight:400;font-display:swap;font-style:normal}
+:root{
+  --ink:#0A0B0C; --ink2:#101215; --ink3:#171A1E;
+  --chalk:#F3F0EA; --dim:#9AA1A8; --line:rgba(243,240,234,.14);
+  --hot:#FF4A17; --cool:#7FB2D9;
+  --pad:20px; --maxw:1180px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --dsp:'Anton',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --txt:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--chalk);font-family:var(--txt);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--hot);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:0}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,.dsp{font-family:var(--dsp);font-weight:400;text-transform:none;letter-spacing:-.01em;line-height:.92;margin:0}
+h2{font-size:clamp(2.6rem,10.5vw,5.4rem)}
+p{margin:0}
+.lede{font-size:1.02rem;line-height:1.5;color:#CFCAC2;max-width:34ch}
+
+/* ---------- nav ---------- */
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px var(--pad) 0}
+.mark{font-family:var(--dsp);font-size:15px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.mark i{width:7px;height:7px;border-radius:50%;background:var(--hot);display:block;box-shadow:0 0 12px var(--hot)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;
+  background:rgba(243,240,234,.10);border:1px solid rgba(243,240,234,.22);backdrop-filter:blur(8px);
+  font-size:13px;font-weight:600;text-decoration:none;transition:background .25s var(--ease),transform .25s var(--ease)}
+.pill:hover{background:rgba(243,240,234,.18)}
+.pill.solid{background:var(--chalk);color:#0A0B0C;border-color:var(--chalk)}
+.pill.solid:hover{background:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  transform:scale(calc(1.04 + var(--sy,0)*0.00012)) translateY(calc(var(--sy,0)*0.06px));will-change:transform}
+.hero-media::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(90% 60% at 50% 88%,rgba(10,11,12,.96) 0%,rgba(10,11,12,.55) 45%,rgba(10,11,12,.18) 70%,rgba(10,11,12,.72) 100%),
+  linear-gradient(180deg,rgba(10,11,12,.86) 0%,rgba(10,11,12,.20) 34%,rgba(10,11,12,.10) 58%,rgba(10,11,12,.92) 92%,var(--ink) 100%)}
+.hero-glow{position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 34% at var(--mx,50%) var(--my,42%),rgba(255,74,23,.30),rgba(255,74,23,.06) 45%,transparent 70%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .6s ease}
+.has-pointer .hero-glow{opacity:1}
+.hero-body{position:relative;z-index:3;padding:0 var(--pad) 18px;max-width:var(--maxw);margin:0 auto;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(243,240,234,.86);margin:0 0 14px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--hot);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+h1{font-size:clamp(3.6rem,17.5vw,10.5rem);line-height:.84;letter-spacing:-.02em}
+h1 .ln{display:block;overflow:hidden;padding:0 0 .04em}
+h1 .ln>span{display:block;transform:translateX(calc(var(--p,0)*var(--k,0)*1px));will-change:transform;
+  animation:rise 1s var(--ease) both}
+h1 .ln:nth-child(2)>span{animation-delay:.10s}
+h1 .ln:nth-child(3)>span{animation-delay:.20s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:translateY(0)}}
+h1 .hot{background:linear-gradient(96deg,#FF7A2F 0%,#FF4A17 42%,#FFB03A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin:18px 0 0;max-width:30ch;color:rgba(243,240,234,.84);font-size:1rem;line-height:1.45}
+.cta{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border-radius:999px;
+  font-size:14.5px;font-weight:650;text-decoration:none;border:1px solid transparent;
+  transition:transform .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-hot{background:linear-gradient(100deg,#FF6A2A,#FF4A17 55%,#E23C0C);color:#fff;box-shadow:0 12px 34px -14px rgba(255,74,23,.9)}
+.btn-ghost{border-color:rgba(243,240,234,.26);color:var(--chalk)}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin:26px 0 0;
+  padding:14px 0 0;border-top:1px solid rgba(243,240,234,.16)}
+.fact{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.fact b{display:block;font-family:var(--dsp);font-size:18px;letter-spacing:.02em;color:var(--chalk);margin-top:4px;text-transform:none}
+.cue{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,234,.6)}
+.cue span{width:22px;height:1px;background:currentColor;display:block;animation:slide 2s infinite}
+@keyframes slide{0%{transform:scaleX(.3);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(.3);transform-origin:right}}
+
+/* ---------- marquee ---------- */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2);padding:12px 0}
+.marq-track{display:flex;gap:26px;width:max-content;animation:mq 26s linear infinite}
+.marq span{font-family:var(--dsp);font-size:clamp(1.5rem,5.6vw,2.6rem);text-transform:uppercase;letter-spacing:.02em;color:transparent;
+  -webkit-text-stroke:1px rgba(243,240,234,.30);white-space:nowrap}
+.marq span:nth-child(even){-webkit-text-stroke:0;color:var(--hot)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- generic section ---------- */
+section{position:relative}
+.sec{padding:64px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 20px}
+.sec-head .eyebrow{color:var(--hot)}
+.sec-head em{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 02 the room ---------- */
+.room{height:190vh}
+.room-stick{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.room-pic{position:absolute;inset:0;z-index:0}
+.room-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;
+  transform:scale(calc(1.16 - var(--p,0)*.16));
+  filter:grayscale(.62) contrast(1.14) brightness(.78) sepia(.14)}
+.room-pic::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(70% 45% at 78% 8%,rgba(255,74,23,.22),transparent 62%),
+  linear-gradient(180deg,rgba(10,11,12,.62) 0%,rgba(10,11,12,.30) 34%,rgba(10,11,12,.90) 74%,var(--ink) 100%)}
+.room-body{position:relative;z-index:2;padding:0 var(--pad) 26px;max-width:var(--maxw);margin:0 auto;width:100%}
+.room-body h2{font-size:clamp(2.4rem,9.5vw,4.8rem);max-width:16ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0}
+.stat{background:rgba(23,26,30,.72);border:1px solid var(--line);border-radius:16px;padding:12px 12px 13px;backdrop-filter:blur(10px)}
+.stat b{display:block;font-family:var(--dsp);font-size:22px;line-height:1}
+.stat span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+
+/* ---------- 03 programme rail ---------- */
+.rail{height:340vh}
+.rail-stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rail-top{padding:0 var(--pad);max-width:var(--maxw);margin:0 auto;width:100%}
+.track{display:flex;gap:12px;padding:22px var(--pad) 0;will-change:transform;align-items:stretch}
+.pcard{flex:0 0 78vw;max-width:330px;border-radius:22px;padding:18px;background:linear-gradient(160deg,#1A1E23,#101215 70%);
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-height:268px;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:-40% -40% auto auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,74,23,.30),transparent 70%);filter:blur(6px)}
+.pcard .t{font-family:var(--dsp);font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.pcard .d{font-size:13.5px;line-height:1.45;color:#C6C1B9;flex:1}
+.pcard .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#DCD7CF;border:1px solid rgba(243,240,234,.22);
+  border-radius:999px;padding:5px 9px}
+.pcard .price{font-family:var(--dsp);font-size:26px;line-height:1;color:var(--chalk)}
+.pcard .price small{font-family:var(--txt);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+.pcard .idx{position:absolute;right:16px;bottom:14px;font-family:var(--dsp);font-size:64px;line-height:.7;color:rgba(243,240,234,.06)}
+.rail-bar{height:2px;background:rgba(243,240,234,.12);margin:20px var(--pad) 0;border-radius:2px;overflow:hidden}
+.rail-bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--hot),#FFB03A)}
+
+/* ---------- 04 the bar (webgl) ---------- */
+.bar{height:280vh;background:#08090A}
+.bar-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.bar-stage{position:absolute;inset:0}
+.bar-stage canvas{display:block;width:100%;height:100%}
+.bar-fallback{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s}
+.bar-fallback img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.8)}
+.nogl .bar-stage{display:none}
+.nogl .bar-fallback{opacity:1}
+.bar-copy{position:absolute;inset:auto 0 0 0;z-index:3;padding:0 var(--pad) 26px;max-width:var(--maxw);margin:0 auto;width:100%;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.bar-copy h2{font-size:clamp(2.2rem,8.6vw,4.2rem);max-width:13ch}
+.load{text-align:right;flex:0 0 auto}
+.load b{display:block;font-family:var(--dsp);font-size:clamp(2.6rem,11vw,4.4rem);line-height:.85;
+  font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#FFB03A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.load span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.bar-note{position:absolute;top:74px;left:var(--pad);z-index:3;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,234,.5)}
+
+/* ---------- 05 plans ---------- */
+.plans{display:grid;gap:10px;margin:18px 0 0}
+.plan{border-radius:22px;padding:18px;border:1px solid var(--line);background:linear-gradient(165deg,#15181C,#0E1013);
+  display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.plan.best{border-color:rgba(255,74,23,.5);background:linear-gradient(165deg,#22120B,#120D0A 60%)}
+.plan.best::after{content:"most taken";position:absolute;top:14px;right:14px;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:#FFB69A}
+.plan h3{font-family:var(--dsp);font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.plan .amt{font-family:var(--dsp);font-size:44px;line-height:.9;font-variant-numeric:tabular-nums}
+.plan .amt small{font-family:var(--txt);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-left:7px}
+.plan ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px;color:#C6C1B9;display:grid;gap:5px}
+.plan li::before{content:"—";color:var(--hot);margin-right:7px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(243,240,234,.08);border:1px solid var(--line);margin:0 0 16px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--chalk);color:#0A0B0C}
+
+/* ---------- 06 visit ---------- */
+.visit{background:linear-gradient(180deg,var(--ink) 0%,#0E1013 40%,#0B0C0E 100%);padding:64px 0 0}
+.hours{display:grid;gap:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hours b{font-weight:600}
+.hours span{color:var(--dim);font-variant-numeric:tabular-nums}
+.addr{margin:18px 0 0;font-size:14.5px;line-height:1.55;color:#CFCAC2;max-width:32ch}
+.addr b{color:var(--chalk);font-weight:650}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+
+/* ---------- footer ---------- */
+footer{padding:44px 0 40px;background:#08090A}
+.disclosure{border:1px solid rgba(255,74,23,.34);background:rgba(255,74,23,.06);border-radius:16px;padding:15px 16px;font-size:13px;line-height:1.55;color:#D8D3CB}
+.disclosure b{color:#fff}
+.credits{margin:22px 0 0;font-size:11.5px;line-height:1.7;color:#7E858C}
+.credits a{color:#A9B0B7;text-decoration:none;border-bottom:1px solid rgba(169,176,183,.4)}
+.colophon{margin:20px 0 0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#5F666D;display:grid;gap:6px}
+
+/* ---------- desktop ---------- */
+@media (min-width:820px){
+  :root{--pad:34px}
+  .nav{padding-top:20px}
+  .hero-body{padding-bottom:34px}
+  h1{font-size:clamp(6rem,11vw,11rem)}
+  .hero-sub{font-size:1.12rem;max-width:38ch}
+  .sec{padding-top:96px}
+  .stats{max-width:640px}
+  .pcard{flex-basis:330px;min-height:360px}
+  .track{gap:16px;padding-top:30px}
+  .plans{grid-template-columns:repeat(3,1fr);gap:14px}
+  .bar-copy{padding-bottom:40px}
+  .hours{max-width:560px}
+  .has-pointer .pill:hover{transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  h1 .ln>span{transform:none}
+  .room,.rail,.bar{height:auto}
+  .room-stick,.rail-stick,.bar-stick{position:static;height:auto}
+  .track{overflow-x:auto;padding-bottom:22px}
+  .rail-bar{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-media">
+    <img src="hero-900.webp" srcset="hero-900.webp 900w, hero-1600.webp 1600w" sizes="100vw" width="1600" height="2396"
+      alt="A rack of heavy dumbbells in a low-lit gym." fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="nav">
+    <div class="mark"><i></i>Akhara</div>
+    <a class="pill" href="#visit">Free trial</a>
+  </div>
+
+  <div class="hero-body">
+    <p class="kicker"><i></i>Open 05:00 · Freeganj, Ujjain</p>
+    <h1 class="kin">
+      <span class="ln"><span style="--k:-14">5 a.m.</span></span>
+      <span class="ln"><span style="--k:22">is a</span></span>
+      <span class="ln"><span class="hot" style="--k:-30">decision.</span></span>
+    </h1>
+    <p class="hero-sub">A strength gym in a former grain godown. Six racks, four platforms, one coach who counts out loud.</p>
+    <div class="cta">
+      <a class="btn btn-hot" href="#plans">See the plans</a>
+      <a class="btn btn-ghost" href="#programme">What we run</a>
+    </div>
+    <div class="hero-foot">
+      <div class="fact">From<b>₹1,500 a month</b></div>
+      <div class="fact">Included<b>Coach, chalk, towel</b></div>
+      <div class="cue"><span></span>Scroll</div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>chalk</span><span>iron</span><span>05:00</span><span>repeat</span><span>chalk</span><span>iron</span><span>05:00</span><span>repeat</span>
+    <span>chalk</span><span>iron</span><span>05:00</span><span>repeat</span><span>chalk</span><span>iron</span><span>05:00</span><span>repeat</span>
+  </div>
+</div>
+
+<!-- 01 -->
+<section class="room" id="room" data-scrub>
+  <div class="room-stick">
+    <div class="room-pic">
+      <img src="room-700.webp" srcset="room-700.webp 700w, room-1200.webp 1200w" sizes="100vw" width="1200" height="1600"
+        alt="A power rack standing in a training room." loading="lazy" decoding="async">
+    </div>
+    <div class="room-body">
+      <div class="sec-head"><p class="eyebrow">01 · The room</p><em>1,900 sq ft</em></div>
+      <h2>One room. Two floors. No mirrors.</h2>
+      <p class="lede" style="margin-top:14px">A godown the family used for wheat until 2019. We kept the beams, put a platform where the weighing scale stood, and left the walls alone. The rack is the mirror.</p>
+      <div class="stats">
+        <div class="stat"><b>6</b><span>racks</span></div>
+        <div class="stat"><b>4</b><span>platforms</span></div>
+        <div class="stat"><b>18</b><span>lifters at once</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="rail" id="programme" data-rail>
+  <div class="rail-stick">
+    <div class="rail-top">
+      <div class="sec-head"><p class="eyebrow">02 · The programme</p><em>Six days</em></div>
+      <h2 style="font-size:clamp(2.2rem,9vw,4.2rem)">Four things, done properly.</h2>
+    </div>
+    <div class="track">
+      <article class="pcard">
+        <span class="t">Strength</span>
+        <p class="d">Squat, bench, deadlift, press. A written cycle, a coach on the platform, and your numbers on the board.</p>
+        <div class="meta"><span class="tag">60 min</span><span class="tag">Max 8</span><span class="tag">Mon · Wed · Fri</span></div>
+        <div class="price">Included<small>in every plan</small></div>
+        <span class="idx">01</span>
+      </article>
+      <article class="pcard">
+        <span class="t">Conditioning</span>
+        <p class="d">Sled, rower, farmer's carry, stairs. Twenty minutes of work that leaves you able to talk about it after.</p>
+        <div class="meta"><span class="tag">30 min</span><span class="tag">Max 12</span><span class="tag">Tue · Thu</span></div>
+        <div class="price">Included<small>in every plan</small></div>
+        <span class="idx">02</span>
+      </article>
+      <article class="pcard">
+        <span class="t">Mobility</span>
+        <p class="d">Hips, shoulders, ankles. The class nobody books and everybody needs by thirty-five.</p>
+        <div class="meta"><span class="tag">40 min</span><span class="tag">Max 10</span><span class="tag">Sat</span></div>
+        <div class="price">₹300<small>a session</small></div>
+        <span class="idx">03</span>
+      </article>
+      <article class="pcard">
+        <span class="t">Open gym</span>
+        <p class="d">The room is yours. Come in, train your own programme, ask for a spot when you need one.</p>
+        <div class="meta"><span class="tag">All day</span><span class="tag">No booking</span><span class="tag">05:00–22:00</span></div>
+        <div class="price">Included<small>in every plan</small></div>
+        <span class="idx">04</span>
+      </article>
+    </div>
+    <div class="rail-bar"><i></i></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="bar" id="bar" data-bar>
+  <div class="bar-stick">
+    <div class="bar-stage" id="barStage"></div>
+    <div class="bar-fallback"><img src="bar-800.webp" alt="Kettlebells on a shelf in a gym." loading="lazy" decoding="async"></div>
+    <p class="bar-note">The bar, loaded</p>
+    <div class="bar-copy">
+      <h2>Start with an empty bar. Add what you can hold.</h2>
+      <div class="load"><b id="loadNum">20</b><span>kg on the bar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="sec" id="plans">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">03 · The plans</p><em>No joining fee</em></div>
+    <h2>Three ways in.</h2>
+    <div class="seg" role="group" aria-label="Show coaching prices">
+      <button type="button" data-coach="0" aria-pressed="true">Gym only</button>
+      <button type="button" data-coach="1" aria-pressed="false">With coaching</button>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Month</h3>
+        <div class="amt" data-gym="1500" data-coach="3500">₹1,500<small>/ month</small></div>
+        <ul><li>Open gym, all hours</li><li>Both classes</li><li>Chalk and towel</li></ul>
+      </div>
+      <div class="plan best">
+        <h3>Quarter</h3>
+        <div class="amt" data-gym="4000" data-coach="9000">₹4,000<small>/ 3 months</small></div>
+        <ul><li>Everything in Month</li><li>A written 12-week cycle</li><li>Body scan at start and end</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Year</h3>
+        <div class="amt" data-gym="12000" data-coach="28000">₹12,000<small>/ year</small></div>
+        <ul><li>Everything in Quarter</li><li>Two months free</li><li>Guest pass each month</li></ul>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:16px;color:var(--dim);font-size:13px">Day pass ₹150. Students, half of that, on a valid ID. Prices are for the demo and mean nothing.</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">04 · Find us</p><em>Freeganj</em></div>
+    <h2>Come at five.<br>We are already open.</h2>
+    <div class="hours">
+      <div><b>Monday to Saturday</b><span>05:00 – 10:00</span></div>
+      <div><b>&nbsp;</b><span>16:00 – 22:00</span></div>
+      <div><b>Sunday</b><span>06:00 – 10:00</span></div>
+      <div><b>First visit</b><span>Free, walk in</span></div>
+    </div>
+    <p class="addr"><b>Akhara</b><br>First floor, above the old grain market,<br>Freeganj, Ujjain 456010</p>
+    <div class="actions">
+      <a class="btn btn-hot" href="https://www.google.com/maps/search/?api=1&amp;query=Freeganj+Ujjain" rel="noopener">Directions</a>
+      <a class="btn btn-ghost" href="#top">Back to the top</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="disclosure"><b>Akhara is not a real gym.</b> This page is a design proposal: the gym, its rooms, prices, coaches and classes are invented. Ujjain is not. The photographs are of other gyms and are credited below.</p>
+    <p class="credits">
+      Dumbbells, hero: <em>A close-up view of a set of heavy dumbbells</em> by Shixart1985, <a href="https://commons.wikimedia.org/wiki/File:A_close-up_view_of_a_set_of_heavy_dumbbells.jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0.<br>
+      The room: <em>Power Rack</em> by Wissembourg, <a href="https://commons.wikimedia.org/wiki/File:Power_Rack.JPG" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0.<br>
+      The bar: <em>Pair of kettlebells on a shelf, Results Gym</em> by Ser Amantio di Nicolao, <a href="https://commons.wikimedia.org/wiki/File:Pair_of_kettlebells_on_a_shelf,_Results_Gym.jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0.
+    </p>
+    <div class="colophon">
+      <span>Akhara · Ujjain</span>
+      <span>One page, no framework</span>
+      <span>Bar and plates drawn in WebGL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body;
+  if(reduce) body.classList.add('reduced');
+
+  /* reveal on first sight */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.sec-head, .plan, .pcard, .hours, .addr, .disclosure, .credits').forEach(function(el){
+    el.classList.add('reveal'); io.observe(el);
+  });
+
+  /* pointer light */
+  var hero = document.querySelector('.hero');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    body.classList.add('has-pointer');
+    hero.addEventListener('pointermove', function(ev){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((ev.clientX-r.left)/r.width*100).toFixed(2)+'%');
+      hero.style.setProperty('--my', ((ev.clientY-r.top)/r.height*100).toFixed(2)+'%');
+    }, {passive:true});
+  }
+
+  /* plan toggle */
+  var seg = document.querySelector('.seg');
+  if(seg){
+    seg.addEventListener('click', function(ev){
+      var b = ev.target.closest('button'); if(!b) return;
+      seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      var coach = b.dataset.coach === '1';
+      document.querySelectorAll('.amt').forEach(function(a){
+        var v = Number(coach ? a.dataset.coach : a.dataset.gym);
+        var small = a.querySelector('small');
+        a.textContent = '₹' + v.toLocaleString('en-IN');
+        if(small) a.appendChild(small);
+      });
+    });
+  }
+
+  /* ---- scroll engine: one loop, writes CSS vars only ---- */
+  var scrub = [].slice.call(document.querySelectorAll('[data-scrub]'));
+  var rails = [].slice.call(document.querySelectorAll('[data-rail]'));
+  var bars  = [].slice.call(document.querySelectorAll('[data-bar]'));
+  var tracks = rails.map(function(s){ return s.querySelector('.track'); });
+  var loadNum = document.getElementById('loadNum');
+  var barCb = null;              /* set by the webgl module */
+  var sy = 0, vh = innerHeight, ticking = false, lastLoad = -1;
+
+  function clamp(v){ return v<0?0:v>1?1:v; }
+  function prog(el){
+    var r = el.getBoundingClientRect();
+    return clamp((vh - r.top) / (r.height + vh));
+  }
+  function railProg(el){
+    var r = el.getBoundingClientRect();
+    return clamp(-r.top / Math.max(1, r.height - vh));
+  }
+
+  function frame(){
+    ticking = false;
+    if(reduce) return;
+    document.documentElement.style.setProperty('--sy', String(Math.round(sy)));
+    hero.style.setProperty('--p', String(clamp(sy/(vh*0.9))));
+
+    scrub.forEach(function(s){ s.style.setProperty('--p', prog(s).toFixed(3)); });
+
+    rails.forEach(function(s,i){
+      var p = railProg(s);
+      s.style.setProperty('--p', p.toFixed(3));
+      var t = tracks[i];
+      if(t){
+        var max = Math.max(0, t.scrollWidth - innerWidth + 20);
+        t.style.transform = 'translate3d(' + (-p*max).toFixed(1) + 'px,0,0)';
+      }
+    });
+
+    bars.forEach(function(s){
+      var p = prog(s);
+      s.style.setProperty('--p', p.toFixed(3));
+      if(loadNum){
+        var kg = Math.round(20 + 80*p);
+        if(kg !== lastLoad){ lastLoad = kg; loadNum.textContent = String(kg); }
+      }
+      if(barCb) barCb(p);
+    });
+  }
+  function onScroll(){ sy = scrollY; if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', function(){ vh = innerHeight; onScroll(); }, {passive:true});
+  frame();
+
+  /* ---- webgl: the bar, loaded. deferred, degrades to a still ---- */
+  var stage = document.getElementById('barStage');
+  var barSec = document.getElementById('bar');
+  var started = false;
+  function startGL(){
+    if(started) return; started = true;
+    import('./three.module.min.js').then(function(THREE){
+      var renderer;
+      try{
+        renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:'high-performance'});
+      }catch(e){ body.classList.add('nogl'); return; }
+      var DPR = Math.min(devicePixelRatio||1, 2);
+      renderer.setPixelRatio(DPR);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      stage.appendChild(renderer.domElement);
+
+      var scene = new THREE.Scene();
+      var cam = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+
+      /* gradient sky, a real shader */
+      var sky = new THREE.Mesh(new THREE.SphereGeometry(30,24,12), new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite:false,
+        uniforms:{ uT:{value:0} },
+        vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+        fragmentShader:[
+          'varying vec3 vP; uniform float uT;',
+          'float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }',
+          'void main(){',
+          '  vec3 d = normalize(vP);',
+          '  float up = clamp(d.y*0.5+0.5,0.0,1.0);',
+          '  vec3 top = vec3(0.055,0.062,0.072);',
+          '  vec3 bot = vec3(0.012,0.013,0.015);',
+          '  vec3 c = mix(bot, top, pow(up,1.4));',
+          '  float glow = pow(max(0.0, 1.0-length(d.xy-vec2(-0.35,0.15))),2.2);',
+          '  c += vec3(0.55,0.14,0.03)*glow*0.35;',
+          '  float glow2 = pow(max(0.0, 1.0-length(d.xy-vec2(0.55,0.05))),2.6);',
+          '  c += vec3(0.06,0.16,0.28)*glow2*0.5;',
+          '  c += (h(gl_FragCoord.xy*0.5+uT)-0.5)*0.012;',
+          '  gl_FragColor = vec4(c,1.0);',
+          '}'
+        ].join('\n')
+      }));
+      scene.add(sky);
+
+      scene.add(new THREE.HemisphereLight(0x8fb4d6, 0x140a06, 0.9));
+      var key = new THREE.PointLight(0xff7a33, 26, 12, 2); key.position.set(-1.9, 1.5, 1.6); scene.add(key);
+      var rim = new THREE.PointLight(0x7fb2d9, 22, 12, 2); rim.position.set(2.1, 0.9, -1.2); scene.add(rim);
+
+      var bar = new THREE.Group(); scene.add(bar);
+      var steel = new THREE.MeshStandardMaterial({color:0xb9bcc0, metalness:0.95, roughness:0.28});
+      var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,2.2,24), steel);
+      shaft.rotation.z = Math.PI/2; bar.add(shaft);
+      [-1,1].forEach(function(s){
+        var sl = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.42,24), steel);
+        sl.rotation.z = Math.PI/2; sl.position.x = s*0.88; bar.add(sl);
+      });
+
+      var iron = new THREE.MeshStandardMaterial({color:0x22252a, metalness:0.72, roughness:0.46});
+      var plateGeo = new THREE.CylinderGeometry(0.225,0.225,0.05,48);
+      var ringGeo = new THREE.TorusGeometry(0.175,0.006,6,40);
+      var ringMat = new THREE.MeshStandardMaterial({color:0xff4a17, emissive:0xff4a17, emissiveIntensity:1.4, roughness:0.5});
+      var plates = [];
+      [-1,1].forEach(function(side){
+        for(var i=0;i<4;i++){
+          var g = new THREE.Group();
+          var p = new THREE.Mesh(plateGeo, iron);
+          p.rotation.z = Math.PI/2; g.add(p);
+          [-1,1].forEach(function(f){
+            var r = new THREE.Mesh(ringGeo, ringMat); r.position.set(f*0.026,0,0); r.rotation.y = Math.PI/2; g.add(r);
+          });
+          g.position.x = side*2.6;
+          g.userData = {side:side, slot:0.52 + i*0.058, i:i};
+          bar.add(g); plates.push(g);
+        }
+      });
+
+      function resize(){
+        var r = stage.getBoundingClientRect();
+        var w = Math.max(1,r.width), h = Math.max(1,r.height);
+        renderer.setSize(w,h,false);
+        cam.aspect = w/h; cam.updateProjectionMatrix();
+      }
+      resize(); addEventListener('resize', resize, {passive:true});
+
+      function ease(t){ return 1-Math.pow(1-t,3); }
+      var visible = true;
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; },{threshold:0}).observe(barSec);
+
+      var t0 = performance.now();
+      function draw(){
+        if(visible){
+          var t = (performance.now()-t0)/1000;
+          sky.material.uniforms.uT.value = t;
+          var p = Number(barSec.style.getPropertyValue('--p') || 0);
+          plates.forEach(function(g){
+            var u = ease(clamp((p - g.userData.i*0.16)/0.34));
+            g.position.x = g.userData.side*(2.6 - (2.6 - g.userData.slot)*u);
+            g.rotation.x = (1-u)*0.9*g.userData.side;
+          });
+          bar.rotation.y = -0.55 + p*0.9 + Math.sin(t*0.25)*0.02;
+          bar.rotation.z = 0.04*Math.sin(t*0.4);
+          var halfW = cam.aspect < 1 ? 1.62 : 2.35;
+          var z = halfW / (Math.tan(cam.fov*Math.PI/360) * cam.aspect) * (1.0 - p*0.12);
+          cam.position.set(Math.sin(p*0.5)*0.28, 0.26 + p*0.22, z);
+          cam.lookAt(0, 0.05, 0);
+          renderer.render(scene, cam);
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+      barCb = function(){};
+    }).catch(function(){ body.classList.add('nogl'); });
+  }
+
+  if(barSec){
+    var trigger = new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){ startGL(); trigger.disconnect(); }
+    },{rootMargin:'120% 0px'});
+    trigger.observe(barSec);
+  }
+})();
+</script>
+</body>
+</html>
