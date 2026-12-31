@@ -10,7 +10,8 @@
 <meta property="og:description" content="Racks, bars, platforms and a coach who counts. Open 05:00.">
 <link rel="preload" href="InterTight-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%2324110A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23E9CFA6%27/%3E%3C/svg%3E">
-<link rel="preload" href="hero-bleed-760.webp" as="image" imagesrcset="hero-bleed-760.webp 760w, hero-bleed.webp 1200w" imagesizes="100vw">
+<link rel="preload" href="hero-lift-760.webp" as="image" media="(max-width:899px)">
+<link rel="preload" href="hero-lift-1200.webp" as="image" media="(min-width:900px)">
 <style>
 @font-face{font-family:'Display';src:url('InterTight-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Text';src:url('InstrumentSans-500.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -59,7 +60,8 @@ p{margin:0}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;
   background:radial-gradient(78% 62% at 50% 44%,rgb(176,99,43) 0%,rgb(106,53,24) 34%,rgb(50,24,12) 62%,rgb(23,10,5) 88%,rgb(23,10,5) 100%)}
 .hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img{position:absolute;left:0;bottom:0;width:100%;height:82%;object-fit:cover;object-position:50% 62%;
+.hero-media picture{display:contents}
+.hero-media img{position:absolute;left:0;bottom:0;width:100%;height:82%;object-fit:cover;object-position:50% 40%;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.05) 20%,rgba(0,0,0,.30) 36%,rgba(0,0,0,.72) 48%,#000 58%,#000 100%);
   mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.05) 20%,rgba(0,0,0,.30) 36%,rgba(0,0,0,.72) 48%,#000 58%,#000 100%);
   transform:translateY(calc(var(--sy,0)*0.05px));will-change:transform;filter:saturate(1.06) brightness(.94) contrast(1.03)}
@@ -254,8 +256,11 @@ footer{padding:44px 0 40px;background:var(--d)}
 
 <header class="hero" id="top">
   <div class="hero-media">
-    <img src="hero-bleed-760.webp" srcset="hero-bleed-760.webp 760w, hero-bleed.webp 1200w" sizes="100vw"
-      width="1200" height="857" alt="A loaded bar in the rack room at Akhara." fetchpriority="high" decoding="async">
+    <picture>
+      <source media="(min-width:900px)" srcset="hero-lift-1200.webp" width="1200" height="760">
+      <img src="hero-lift-760.webp" width="760" height="1036"
+        alt="A lifter taking the bar off the floor at Akhara." fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="hero-halo" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
