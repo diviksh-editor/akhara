@@ -212,7 +212,7 @@ section{position:relative}
 .hours{display:grid;margin:18px 0 0;border-top:1px solid rgba(36,17,10,.16)}
 .hours div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(36,17,10,.16);font-size:16px}
 .hours b{font-weight:600}
-.hours span{color:rgba(36,17,10,.66);font-variant-numeric:tabular-nums}
+.hours span{color:rgba(36,17,10,.66);font-variant-numeric:tabular-nums;text-align:right}
 .addr{margin:20px 0 0;font-size:16px;line-height:1.55;color:rgba(36,17,10,.78);max-width:30ch}
 .addr b{color:var(--d);font-weight:600}
 .sand .btn-solid{background:var(--d);color:var(--r);box-shadow:none}
@@ -408,8 +408,7 @@ footer{padding:56px 0 48px;background:var(--d)}
     <div class="sec-head"><p class="eyebrow">04 · Find us</p><em>Freeganj</em></div>
     <h2>Come at five.<br>We are already open.</h2>
     <div class="hours">
-      <div><b>Monday to Saturday</b><span>05:00 – 10:00</span></div>
-      <div><b>&nbsp;</b><span>16:00 – 22:00</span></div>
+      <div><b>Monday to Saturday</b><span>05:00 – 10:00<br>16:00 – 22:00</span></div>
       <div><b>Sunday</b><span>06:00 – 10:00</span></div>
       <div><b>First visit</b><span>Free, walk in</span></div>
     </div>
@@ -562,7 +561,7 @@ footer{padding:56px 0 48px;background:var(--d)}
       var key = new THREE.PointLight(0xF0C892, 30, 12, 2); key.position.set(-1.9, 1.5, 1.6); scene.add(key);
       var rim = new THREE.PointLight(0xC98A4B, 24, 12, 2); rim.position.set(2.1, 0.9, -1.2); scene.add(rim);
 
-      var bar = new THREE.Group(); scene.add(bar);
+      var bar = new THREE.Group(); bar.position.y = 0.85; scene.add(bar);
       var steel = new THREE.MeshStandardMaterial({color:0xcfc4b4, metalness:0.92, roughness:0.30});
       var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,2.2,24), steel);
       shaft.rotation.z = Math.PI/2; bar.add(shaft);
@@ -614,7 +613,7 @@ footer{padding:56px 0 48px;background:var(--d)}
           });
           bar.rotation.y = -0.55 + p*0.9 + Math.sin(t*0.25)*0.02;
           bar.rotation.z = 0.04*Math.sin(t*0.4);
-          var halfW = cam.aspect < 1 ? 1.36 : 2.1;
+          var halfW = cam.aspect < 1 ? 1.15 : 2.1;
           var z = halfW / (Math.tan(cam.fov*Math.PI/360) * cam.aspect) * (1.0 - p*0.12);
           cam.position.set(Math.sin(p*0.5)*0.28, 0.34 + p*0.22, z);
           cam.lookAt(0, 0.42, 0);
