@@ -10,7 +10,7 @@
 <meta property="og:description" content="Racks, bars, platforms and a coach who counts. Open 05:00.">
 <link rel="preload" href="InterTight-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%2324110A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23E9CFA6%27/%3E%3C/svg%3E">
-<link rel="preload" href="hero-plate-700.webp" as="image" imagesrcset="hero-plate-700.webp 700w, hero-plate.webp 1100w" imagesizes="100vw">
+<link rel="preload" href="hero-kettle-620.webp" as="image" imagesrcset="hero-kettle-620.webp 620w, hero-kettle.webp 900w" imagesizes="100vw">
 <style>
 @font-face{font-family:'Display';src:url('InterTight-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Text';src:url('InstrumentSans-500.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -56,23 +56,24 @@ p{margin:0}
 .pill.solid{background:var(--r);color:var(--d);border-color:var(--r)}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate;
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;
   background:radial-gradient(78% 62% at 50% 44%,rgb(176,99,43) 0%,rgb(106,53,24) 34%,rgb(50,24,12) 62%,rgb(23,10,5) 88%,rgb(23,10,5) 100%)}
 .hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img{position:absolute;right:-10%;bottom:-12%;width:94%;max-width:none;height:auto;
-  transform:translateY(calc(var(--sy,0)*0.07px)) scale(calc(1 + var(--sy,0)*0.00009));will-change:transform;
-  filter:saturate(1.05) contrast(1.04)}
-@media (min-width:900px){.hero-media img{width:min(41vw,500px);right:-2%;bottom:-13%}}
+.hero-media img{position:absolute;left:50%;bottom:6%;width:92%;max-width:none;height:auto;
+  transform:translateX(-50%) translateY(calc(var(--sy,0)*0.06px)) scale(calc(1 + var(--sy,0)*0.00008));will-change:transform;
+  filter:saturate(1.05) contrast(1.03)}
+@media (min-width:900px){.hero-media img{width:min(44vw,540px);left:62%;bottom:1%}}
 .hero-media::after{content:"";position:absolute;inset:0;background:
   linear-gradient(196deg,rgba(23,10,5,.74) 0%,rgba(23,10,5,.30) 34%,transparent 52%),
   linear-gradient(180deg,rgba(23,10,5,.80) 0%,rgba(23,10,5,.34) 20%,rgba(23,10,5,.16) 44%,rgba(23,10,5,.34) 66%,rgba(23,10,5,.88) 88%,var(--ink) 100%)}
-.hero-halo{position:absolute;right:-10%;bottom:-6%;width:112%;aspect-ratio:1;z-index:-1;pointer-events:none;
+.hero-halo{position:absolute;left:50%;bottom:0%;width:118%;transform:translateX(-50%);aspect-ratio:1;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,220,170,.42),rgba(240,200,150,.28) 42%,rgba(201,138,75,.14) 66%,transparent 78%);mix-blend-mode:screen;filter:blur(6px)}
 .hero-glow{position:absolute;inset:-20%;z-index:-1;pointer-events:none;
   background:radial-gradient(34% 30% at var(--mx,50%) var(--my,44%),rgba(233,207,166,.30),rgba(201,138,75,.10) 45%,transparent 70%);
   mix-blend-mode:screen;opacity:0;transition:opacity .5s ease-out}
 .has-pointer .hero-glow{opacity:1}
-.hero-body{position:relative;z-index:3;padding:0 var(--g) 30px;max-width:var(--maxw);margin:0 auto;width:100%}
+.hero-body{position:relative;z-index:3;display:flex;flex-direction:column;flex:1;padding:16px var(--g) 26px;max-width:var(--maxw);margin:0 auto;width:100%}
+.hero-body .cta{margin-top:auto}
 .intro{position:relative;z-index:3;padding:30px var(--g) 26px;max-width:var(--maxw);margin:0 auto;width:100%}
 .intro .hero-sub{margin:0;max-width:34ch}
 .intro .hero-foot{margin:22px 0 0}
@@ -248,8 +249,8 @@ footer{padding:44px 0 40px;background:var(--d)}
 
 <header class="hero" id="top">
   <div class="hero-media">
-    <img src="hero-plate-700.webp" srcset="hero-plate-700.webp 700w, hero-plate.webp 1100w" sizes="100vw"
-      width="1100" height="1050" alt="A cast-iron weight plate lit from behind." fetchpriority="high" decoding="async">
+    <img src="hero-kettle-620.webp" srcset="hero-kettle-620.webp 620w, hero-kettle.webp 900w" sizes="100vw"
+      width="900" height="679" alt="Two kettlebells on a gym shelf, lit from one side." fetchpriority="high" decoding="async">
   </div>
   <div class="hero-halo" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
