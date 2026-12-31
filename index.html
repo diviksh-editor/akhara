@@ -35,7 +35,7 @@ a{color:inherit}
 ::selection{background:var(--c);color:var(--ink)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--g)}
 h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;letter-spacing:-.035em;line-height:1.02}
-h1{font-size:clamp(46px,25.9vw,110px);letter-spacing:-.062em;line-height:.9}
+h1{font-size:clamp(40px,18.1vw,96px);letter-spacing:-.062em;line-height:.94}
 h2{font-size:clamp(30px,9.6vw,46px);letter-spacing:-.038em;line-height:1.03}
 h3{font-size:22px;letter-spacing:-.02em}
 p{margin:0}
@@ -73,9 +73,10 @@ p{margin:0}
   mix-blend-mode:screen;opacity:0;transition:opacity .5s ease-out}
 .has-pointer .hero-glow{opacity:1}
 .hero-body{position:relative;z-index:3;display:flex;flex-direction:column;flex:1;padding:16px var(--g) 26px;max-width:var(--maxw);margin:0 auto;width:100%}
-.hero-body .cta{margin-top:auto}
+.hero-body .cta{margin-top:26px}
 .intro{position:relative;z-index:3;padding:30px var(--g) 26px;max-width:var(--maxw);margin:0 auto;width:100%}
-.intro .hero-sub{margin:0;max-width:34ch}
+.intro .hero-line{margin:18px 0 0;max-width:32ch;font-size:17px;line-height:1.45;color:rgba(246,235,217,.66);font-family:var(--txt);font-weight:500}
+.hero-sub{margin:0;max-width:34ch}
 .intro .hero-foot{margin:22px 0 0}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   color:var(--t);margin:0 0 16px}
@@ -88,6 +89,7 @@ h1 .ln:nth-child(3)>span{animation-delay:.18s}
 @keyframes rise{from{transform:translateY(102%)}to{transform:translateY(0)}}
 h1 .grad{background:linear-gradient(96deg,#FFF7E9 26%,#F0C892 62%,#B0632B 96%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-line{margin:18px 0 0;max-width:32ch;font-size:17px;line-height:1.45;color:rgba(246,235,217,.66);font-family:var(--txt);font-weight:500}
 .hero-sub{margin:0;max-width:29ch;color:rgba(246,235,217,.82);font-size:17px;line-height:1.5}
 .cta{display:flex;gap:10px;margin:24px 0 0;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border-radius:99px;
@@ -264,9 +266,9 @@ footer{padding:44px 0 40px;background:var(--d)}
     <p class="kicker"><i></i>Open 05:00 · Freeganj, Ujjain</p>
     <h1>
       <span class="ln"><span style="--k:-13">5 a.m.</span></span>
-      <span class="ln"><span style="--k:20">is a</span></span>
-      <span class="ln"><span class="grad" style="--k:-28">decision.</span></span>
+      <span class="ln"><span class="grad" style="--k:20">is a decision.</span></span>
     </h1>
+    <p class="hero-line">Strength gym in Freeganj, Ujjain. Open 05:00 to 22:00. First week free.</p>
     <div class="cta">
       <a class="btn btn-solid" href="#plans">See the plans</a>
     </div>
