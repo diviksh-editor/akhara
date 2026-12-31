@@ -611,6 +611,7 @@ footer{padding:56px 0 48px;background:var(--d)}
             g.position.x = g.userData.side*(2.6 - (2.6 - g.userData.slot)*u);
             g.rotation.x = (1-u)*0.9*g.userData.side;
           });
+          bar.position.y = 0.85*(1-p);
           bar.rotation.y = -0.55 + p*0.9 + Math.sin(t*0.25)*0.02;
           bar.rotation.z = 0.04*Math.sin(t*0.4);
           var halfW = cam.aspect < 1 ? 1.15 : 2.1;
